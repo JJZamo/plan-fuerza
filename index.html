@@ -289,7 +289,7 @@ h1,h2,h3{letter-spacing:-.015em}
 /* ============ v5: Hoy ============ */
 .hero{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
 .hero-k{margin:0;font-size:13px;color:var(--muted)}
-.hero-t{margin:6px 0 0;font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.hero-t{margin:0;font-size:44px;font-weight:700;line-height:1;letter-spacing:-.03em}
 .hero-f{margin:4px 0 0;font-size:17px;color:var(--blue);font-weight:600}
 .hero-meta{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair)}
 .hero-meta div{line-height:1.15}
@@ -332,6 +332,24 @@ h1,h2,h3{letter-spacing:-.015em}
 .jr-labels span[data-now="1"]{color:var(--blue);font-weight:600}
 .jr-cap{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
 
+.hsel{margin-top:14px;display:grid;gap:8px}
+.wkstep{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px}
+.wkstep button{width:40px;height:40px;border-radius:10px;border:0;background:var(--sunk);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.wkstep button:disabled{opacity:.3}
+.wkstep button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wkstep div{flex:1;text-align:center;line-height:1.2}
+.wkstep b{display:block;font-size:16px}
+.wkstep span{display:block;font-size:12px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 6px;line-height:1.2;color:var(--ink)}
+.seg button b{display:block;font-size:16px}
+.seg button span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.seg button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.seg button[aria-pressed="true"] b,.seg button[aria-pressed="true"] span{color:var(--blue)}
+.seg button[data-done="1"] span{color:var(--ok)}
+.hero-done{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--ok);vertical-align:middle;letter-spacing:0}
+.wkd{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.wkd[data-sel="1"]{border-color:var(--blue)}
 /* ============ v5: modo sesión ============ */
 .player{position:fixed;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;
   padding-top:env(safe-area-inset-top,0px)}
@@ -484,8 +502,17 @@ h1,h2,h3{letter-spacing:-.015em}
       </div>
     </div>
 
+    <div class="hsel">
+      <div class="wkstep">
+        <button type="button" id="hPrevW" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div><b id="hWk">Semana 1</b><span id="hBlk"></span></div>
+        <button type="button" id="hNextW" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="seg" id="hDays" role="group" aria-label="Día"></div>
+    </div>
+
     <div class="hero" id="hero">
-      <p class="hero-k" id="heroK"></p>
+      <p class="hero-k" id="heroK" hidden></p>
       <h2 class="hero-t" id="heroT"></h2>
       <p class="hero-f" id="heroF"></p>
       <div id="heroBody">
@@ -494,8 +521,7 @@ h1,h2,h3{letter-spacing:-.015em}
         <button class="cta" id="startBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="startTxt">Empezar sesión</span></button>
         <button class="linkbtn" id="heroPlan" type="button">Ver la sesión completa en Plan</button>
       </div>
-      <p class="done-all" id="heroDone" hidden>Completaste las 36 sesiones. Exporta tu resumen desde Progreso y pásamelo para diseñar el siguiente bloque.</p>
-    </div>
+          </div>
 
     <div class="panel">
       <div class="prow"><h2>Esta semana</h2><span id="wkCount"></span></div>
@@ -535,11 +561,6 @@ h1,h2,h3{letter-spacing:-.015em}
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="cue" id="cue">
-      <p><span>Te toca</span><b id="cueTxt">Semana 1 · Día A</b></p>
-      <button type="button" id="cueGo">Abrir</button>
     </div>
 
     <div class="picker">
@@ -764,7 +785,7 @@ h1,h2,h3{letter-spacing:-.015em}
     </div>
   </section>
 
-  <p class="note">Plan orientativo. No sustituye la indicación de tu fisioterapeuta ni de tu médico.<br>Tus registros se guardan en este dispositivo y, si conectas Google Drive, también en tu Drive.<br>Versión 5 · Hoy y modo sesión</p>
+  <p class="note">Plan orientativo. No sustituye la indicación de tu fisioterapeuta ni de tu médico.<br>Tus registros se guardan en este dispositivo y, si conectas Google Drive, también en tu Drive.<br>Versión 5.1 · Hoy y modo sesión</p>
 </div>
 
 <nav class="bottombar" role="tablist" aria-label="Secciones">
@@ -1114,15 +1135,7 @@ fin.addEventListener("click",function(){
 });
 
 /* ---- siguiente sesión ---- */
-function drawCue(){
-  var n=nextUp();
-  document.getElementById("cueTxt").textContent="Semana "+n.w+" · Día "+n.d;
-  document.getElementById("cue").hidden = (n.w===st.week && n.d===st.day);
-}
-document.getElementById("cueGo").addEventListener("click",function(){
-  var n=nextUp(); st.week=n.w; st.day=n.d; saveView(); drawAll();
-  window.scrollTo({top:0,behavior:"smooth"});
-});
+function drawCue(){}
 
 /* ---- progreso ---- */
 function drawHist(){
@@ -1534,37 +1547,48 @@ var run=loadRun();
 function saveRun(){ if(!run) return; run.lastAt=Date.now(); try{ localStorage.setItem(RUNK,JSON.stringify(run)); }catch(e){} }
 function clearRun(){ run=null; try{ localStorage.removeItem(RUNK); }catch(e){} }
 
-function target(){ return run?{w:run.w,d:run.d}:nextUp(); }
+function target(){ return {w:st.week,d:st.day}; }
+function runHere(w,d){ return !!(run&&run.w===w&&run.d===d); }
 function drawHoy(){
-  var t=target(), w=t.w, d=t.d, b=blk(w), all=totalDone()>=36&&!run;
+  var t=target(), w=t.w, d=t.d, b=blk(w), here=runHere(w,d), done=!!db[dk(w,d)];
+  $("hWk").textContent="Semana "+w+" de 12"; $("hBlk").textContent=b.n.replace(/^Bloque \d+ · |^Semana \d+ · /,"");
+  $("hPrevW").disabled=w<=1; $("hNextW").disabled=w>=12;
+  var hd=$("hDays"); hd.innerHTML="";
+  DAYS.forEach(function(x){
+    var bt=document.createElement("button"); bt.type="button";
+    bt.setAttribute("aria-pressed",x.id===d?"true":"false");
+    if(db[dk(w,x.id)]) bt.dataset.done="1";
+    bt.innerHTML='<b>Día '+x.id+'</b><span>'+(db[dk(w,x.id)]?"Hecha":esc(x.t))+'</span>';
+    bt.onclick=function(){ st.day=x.id; saveView(); drawAll(); };
+    hd.appendChild(bt);
+  });
   $("heroK").textContent="Semana "+w+" · "+b.n.replace(/^Bloque \d+ · |^Semana \d+ · /,"");
-  $("heroT").textContent=all?"Plan terminado":"Día "+d;
-  $("heroF").textContent=all?"36 de 36 sesiones":dayName(d);
-  $("heroBody").hidden=all; $("heroDone").hidden=!all;
-  if(!all){
-    $("heroMeta").innerHTML=
-      '<div><b>'+estimate(w,d)+' min</b><span>aprox.</span></div>'+
-      '<div><b>'+activeEx(d).length+'</b><span>ejercicios</span></div>'+
-      '<div><b>'+esc(b.s+" × "+b.r)+'</b><span>series × reps</span></div>'+
-      '<div><b>'+esc(b.i)+'</b><span>RIR</span></div>';
-    var ol=$("heroList"); ol.innerHTML="";
-    activeEx(d).forEach(function(ex){
-      var li=document.createElement("li"), sg=suggest(ex,w), rx=rxOf(ex,w);
-      if(run&&(run.sets[ex.id]||0)>=setsOf(ex,w)) li.dataset.done="1";
-      li.innerHTML='<span>'+esc(ex.n)+'</span><em>'+(sg&&sg.p?fmtKg(sg.p)+" kg":esc(rx.s+" × "+rx.r))+'</em>';
-      ol.appendChild(li);
-    });
-    if(run){
-      var N=activeEx(d).length, s=Math.min(run.step,N);
-      $("startTxt").textContent=run.step===0?"Continuar: calentamiento":run.step>N?"Continuar: enfriamiento":"Continuar: ejercicio "+s+" de "+N;
-    } else $("startTxt").textContent="Empezar sesión";
-  }
+  $("heroT").innerHTML="Día "+d+(done?'<span class="hero-done">Completada</span>':"");
+  $("heroF").textContent=dayName(d);
+  $("heroMeta").innerHTML=
+    '<div><b>'+estimate(w,d)+' min</b><span>aprox.</span></div>'+
+    '<div><b>'+activeEx(d).length+'</b><span>ejercicios</span></div>'+
+    '<div><b>'+esc(b.s+" × "+b.r)+'</b><span>series × reps</span></div>'+
+    '<div><b>'+esc(b.i)+'</b><span>RIR</span></div>';
+  var ol=$("heroList"); ol.innerHTML="";
+  activeEx(d).forEach(function(ex){
+    var li=document.createElement("li"), sg=suggest(ex,w), rx=rxOf(ex,w);
+    if(here&&(run.sets[ex.id]||0)>=setsOf(ex,w)) li.dataset.done="1";
+    li.innerHTML='<span>'+esc(ex.n)+'</span><em>'+(sg&&sg.p?fmtKg(sg.p)+" kg":esc(rx.s+" × "+rx.r))+'</em>';
+    ol.appendChild(li);
+  });
+  if(here){
+    var N=activeEx(d).length, s=Math.min(run.step,N);
+    $("startTxt").textContent=run.step===0?"Continuar: calentamiento":run.step>N?"Continuar: enfriamiento":"Continuar: ejercicio "+s+" de "+N;
+  } else $("startTxt").textContent=done?"Repetir esta sesión":"Empezar sesión";
   /* esta semana */
   var wd=$("wkDays"); wd.innerHTML="";
   DAYS.forEach(function(x){
-    var done=!!db[dk(w,x.id)], next=!done&&x.id===d&&!all;
-    var el=document.createElement("div"); el.className="wkd"; el.dataset.s=done?"done":next?"next":"";
-    el.innerHTML='<b>Día '+x.id+'</b><span>'+(done?"Hecha":next?"Te toca":x.t)+'</span>';
+    var dn=!!db[dk(w,x.id)];
+    var el=document.createElement("button"); el.type="button"; el.className="wkd"; el.dataset.s=dn?"done":"";
+    if(x.id===d) el.dataset.sel="1";
+    el.innerHTML='<b>Día '+x.id+'</b><span>'+(dn?"Hecha":"Pendiente")+'</span>';
+    el.onclick=function(){ st.day=x.id; saveView(); drawAll(); window.scrollTo({top:0,behavior:"smooth"}); };
     wd.appendChild(el);
   });
   $("wkCount").textContent="Semana "+w+": "+weekDone(w)+" de 3";
@@ -1573,21 +1597,23 @@ function drawHoy(){
   for(var x=1;x<=12;x++){
     var c=weekDone(x), seg=document.createElement("div"); seg.className="jseg";
     if(x>1&&blk(x)!==blk(x-1)&&blk(x).t!==blk(x-1).t) seg.className+=" gap";
-    if(x===w&&!all) seg.dataset.now="1";
+    if(x===w) seg.dataset.now="1";
     if(c===3) seg.dataset.full="1";
     seg.innerHTML='<i style="height:'+Math.round(c/3*100)+'%"></i><em>'+x+'</em>';
     seg.setAttribute("aria-label","Semana "+x+": "+c+" de 3 sesiones");
+    seg.setAttribute("role","button"); seg.tabIndex=0; seg.style.cursor="pointer";
+    (function(xx){ seg.onclick=function(){ st.week=xx; saveView(); drawAll(); window.scrollTo({top:0,behavior:"smooth"}); }; })(x);
     jr.appendChild(seg);
   }
   var groups=[["Base",1,4],["Carga",5,7],["Desc.",8,8],["Pico",9,11],["Eval.",12,12]];
   groups.forEach(function(g){
     var s=document.createElement("span"); s.textContent=g[0];
     s.style.gridColumn=g[1]+" / "+(g[2]+1);
-    if(w>=g[1]&&w<=g[2]&&!all) s.dataset.now="1";
+    if(w>=g[1]&&w<=g[2]) s.dataset.now="1";
     jl.appendChild(s);
   });
   $("jrCount").textContent=totalDone()+" de 36";
-  $("jrCap").textContent=all?"Terminaste el plan.":b.n+". "+b.d;
+  $("jrCap").textContent=b.n+". "+b.d;
   /* última sesión */
   var last=null;
   for(var y=12;y>=1&&!last;y--){ for(var z=2;z>=0;z--){ var S=db["S"+y+"|"+DAYS[z].id]; if(S&&(!last||S.at>last.S.at)) last={w:y,d:DAYS[z].id,S:S}; } }
@@ -1598,7 +1624,9 @@ function drawHoy(){
   }
 }
 $("startBtn").addEventListener("click",function(){ var t=target(); startSession(t.w,t.d); });
-$("heroPlan").addEventListener("click",function(){ var t=target(); st.week=t.w; st.day=t.d; saveView(); drawAll(); $("t-sesion").click(); });
+$("heroPlan").addEventListener("click",function(){ $("t-sesion").click(); });
+$("hPrevW").addEventListener("click",function(){ if(st.week>1){ st.week--; saveView(); drawAll(); } });
+$("hNextW").addEventListener("click",function(){ if(st.week<12){ st.week++; saveView(); drawAll(); } });
 $("planStart").addEventListener("click",function(){ startSession(st.week,st.day); });
 
 /* ---------------- Modo sesión ---------------- */
@@ -1835,9 +1863,12 @@ function finishRun(){
   $("sumMore").innerHTML=more;
   $("sum").hidden=false; $("sum").scrollTop=0;
 }
-$("sumDone").addEventListener("click",function(){ closePlayer(); $("t-hoy").click(); });
+$("sumDone").addEventListener("click",function(){ var n=nextUp(); st.week=n.w; st.day=n.d; saveView(); closePlayer(); $("t-hoy").click(); });
 
-function resumeOnLoad(){ /* si la app se cerró a media sesión, Hoy ofrece continuar */ drawHoy(); }
+function resumeOnLoad(){
+  /* Al abrir: si quedó una sesión a medias, se selecciona esa; si no, la siguiente pendiente. Después manda la selección. */
+  var n=run?{w:run.w,d:run.d}:nextUp(); st.week=n.w; st.day=n.d; saveView(); drawAll();
+}
 
 /* ---------------- Progreso ---------------- */
 var chartSel=null;
