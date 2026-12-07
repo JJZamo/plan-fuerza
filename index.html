@@ -40,7 +40,7 @@ button.big{display:block}
 .brand svg{width:26px;height:26px}
 .brand span{font-family:var(--num);font-weight:800;font-size:17px;letter-spacing:.05em}
 .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);margin-left:2px}
-.dot[data-s="on"]{background:var(--accent)}.dot[data-s="pending"],.dot[data-s="saving"]{background:var(--rest)}.dot[data-s="error"]{background:#ff7a7a}
+.dot[data-s="on"]{background:var(--accent)}.dot[data-s="pending"],.dot[data-s="saving"]{background:var(--rest)}.dot[data-s="error"],.dot[data-s="expired"]{background:#ff7a7a}
 .note{font-size:12.5px;color:var(--muted);margin:14px 22px 0;line-height:1.45}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 44px);margin:18px 22px 0;min-height:54px;border-radius:16px;background:var(--accent);color:var(--ink);font-weight:700;font-size:16px;transition:transform 160ms}
 .cta:active{transform:scale(.97)}
@@ -319,6 +319,7 @@ button.big{display:block}
 .login h1{font-family:var(--num);font-weight:900;font-size:44px;letter-spacing:.04em;line-height:1}
 .login p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:10px 0 22px}
 .login .fld{width:100%}
+.login-go:disabled{opacity:.55}
 .login-go{width:100%;min-height:54px;border-radius:16px;background:var(--accent);color:var(--ink);font-weight:700;font-size:16px;margin-top:14px}
 .login-note{font-size:13px;color:var(--accent);min-height:18px;margin-top:10px}
 .login-note[data-err]{color:#ff9a9a}
@@ -343,14 +344,13 @@ button.big{display:block}
         <div class="logrow"><div class="fld"><label for="bwIn">Peso corporal (kg)</label><input id="bwIn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></div></div>
         <div class="fld" style="margin-bottom:14px"><label for="ntIn">Cómo se sintió la semana</label><input id="ntIn" type="text" maxlength="1200" placeholder="Sueño, molestias, energía"></div>
       </div></div></div>
-      <div class="acc"><button type="button"><span>Sincronización<small id="dStateSm">iPhone y computadora con los mismos datos</small></span><b>+</b></button><div class="body"><div>
-        <p>Tus cargas, sesiones y notas se guardan en un servicio de Google Apps Script en tu cuenta. Así las ves igual en el iPhone y en la computadora, sin iniciar sesión.</p>
+      <div class="acc"><button type="button"><span>Google Drive<small id="dStateSm">iPhone y computadora con los mismos datos</small></span><b>+</b></button><div class="body"><div>
+        <p>Tus cargas, sesiones y notas se guardan solas en tu Google Drive, en la carpeta privada de la app (la misma conexión que usa Boceto Orquestal). Así las ves igual en el iPhone y en la computadora.</p>
         <div class="state"><span class="dot" id="dDot" data-s="off"></span><span id="dState">Sin conectar</span></div>
-        <div class="fld" id="dUrlBox" style="margin-bottom:12px"><label for="dUrl">Dirección del servicio (termina en /exec?k=…)</label><input id="dUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?k=…"></div>
-        <div class="tools"><button type="button" id="dConnect">Conectar</button><button type="button" id="dNow" class="alt" disabled>Sincronizar ahora</button><button type="button" id="dCopy" class="alt" hidden>Copiar dirección</button></div>
+        <div class="tools"><button type="button" id="dConnect">Conectar</button><button type="button" id="dNow" class="alt" disabled>Guardar ahora</button></div>
       </div></div></div>
       <div class="acc"><button type="button"><span>Exportar y respaldar<small>Una copia aparte de tus cargas</small></span><b>+</b></button><div class="body"><div>
-        <p>Con la sincronización activa ya tienes respaldo automático. Esto sirve para llevarte una copia aparte o compartir tus cargas al diseñar el siguiente bloque.</p>
+        <p>Con Drive conectado ya tienes respaldo automático. Esto sirve para llevarte una copia aparte o compartir tus cargas al diseñar el siguiente bloque.</p>
         <div class="tools"><button type="button" id="expTxt">Resumen legible</button><button type="button" id="expJson" class="alt">Respaldo completo</button></div>
         <div class="tools"><button type="button" id="copyBtn" class="alt">Copiar</button><button type="button" id="dlBtn" class="alt">Descargar archivo</button></div>
         <textarea class="box" id="outBox" readonly placeholder="Elige Resumen legible o Respaldo completo y el contenido aparece aquí."></textarea>
@@ -362,7 +362,7 @@ button.big{display:block}
         <p class="flash" id="flash2"></p>
       </div></div></div>
       <div class="acc"><button type="button"><span>Borrar el registro<small id="doneCount"></small></span><b>+</b></button><div class="body"><div>
-        <p>Borra todas las cargas, sesiones y notas. Si la sincronización está activa, también en tus otros equipos.</p>
+        <p>Borra todas las cargas, sesiones y notas. Si Drive está conectado, también en tus otros equipos.</p>
         <button class="danger-btn" id="resetBtn" type="button">Borrar todo el registro</button>
       </div></div></div>
       <p class="foot">Plan orientativo. No sustituye la indicación de tu fisioterapeuta ni de tu médico.<br>Versión 6.0</p>
@@ -488,9 +488,8 @@ button.big{display:block}
   <div class="login-in">
     <svg viewBox="0 0 150 150" id="loginLogo"></svg>
     <h1>FUERZA</h1>
-    <p>Pega la dirección de tu servicio de sincronización para ver tus cargas igual en tu iPhone y tu computadora.</p>
-    <div class="fld"><label for="loginUrl">Dirección del servicio</label><input id="loginUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?k=…"></div>
-    <button id="loginGo" class="login-go" type="button">Conectar</button>
+    <p id="loginText">Inicia sesión con Google para guardar tus cargas en Drive y verlas igual en tu iPhone y tu computadora.</p>
+    <button id="loginGo" class="login-go" type="button" disabled><span id="loginGoTxt">Cargando Google…</span></button>
     <p id="loginNote" class="login-note" role="status"></p>
     <button id="loginSkip" class="login-skip" type="button">Seguir sin conectar</button>
   </div>
@@ -501,7 +500,7 @@ button.big{display:block}
 <span id="chipDot" hidden></span><button id="driveChip" hidden type="button"></button>
 
 <script>
-const BUILD = "20261206083538";
+const BUILD = "20261206224605";
 async function checkUpdate(){
   try{
     const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
@@ -1010,27 +1009,32 @@ TABS.forEach(function(t){ $(t[0]).addEventListener("click",function(){ selectTab
 window.addEventListener("resize",moveBar);
 bindAcc(document);
 
-/* ---- Sincronización con Google Apps Script ----
-   Cada registro de db (carga, sesión, nota, casilla) viaja por separado con la hora de su último
-   cambio, así que el iPhone y la computadora se combinan sin pisarse; lo borrado viaja como borrado.
-   La dirección /exec?k=… vive solo en cada equipo; no está en el código público. */
+/* ---- Google Drive: la misma conexión que usan Boceto Orquestal y Mustang EB ----
+   Inicio de sesión con Google y un archivo plan-fuerza-registros.json en la carpeta privada de la app
+   (appDataFolder). Cada registro de db (carga, sesión, nota, casilla) guarda la hora de su último
+   cambio, así que el iPhone y la computadora se combinan sin pisarse; lo borrado viaja como borrado. */
 var Drive=(function(){
-  var URLK="plan_fuerza_sync_url", TSK=KEY+"-ts", SNK=KEY+"-snap", ASK="plan_fuerza_sync_ask";
-  ["plan_fuerza_drive_token","plan_fuerza_drive_exp","plan_fuerza_drive_on","plan_fuerza_drive_file"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+  var CLIENT_ID="1078513728160-silgbu5mefei97498gung1lbavg9pcvd.apps.googleusercontent.com";
+  var SCOPE="https://www.googleapis.com/auth/drive.appdata";
+  var FILE="plan-fuerza-registros.json";
+  var API="https://www.googleapis.com/drive/v3/files", UP="https://www.googleapis.com/upload/drive/v3/files";
+  var TK="plan_fuerza_drive_token", TE="plan_fuerza_drive_exp", WANT="plan_fuerza_drive_on", FID="plan_fuerza_drive_file2";
+  var TSK=KEY+"-ts", SNK=KEY+"-snap", ASK="plan_fuerza_sync_ask", OLDURL="plan_fuerza_sync_url";
   var store={
     get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
     set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
     del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
   };
+  store.del("plan_fuerza_drive_file");
   function rj(k){ try{ var o=JSON.parse(store.get(k)||"{}"); return (o&&typeof o==="object")?o:{}; }catch(e){ return {}; } }
-  var url=store.get(URLK)||"", ts=rj(TSK), snap=rj(SNK);
-  var timer=0, busy=false, again=false, state="off", note="";
-  var LABEL={ off:"Sin conectar", on:"Sincronizado", pending:"Cambios por subir", saving:"Sincronizando…", error:"Sin conexión con el servicio" };
+  var ts=rj(TSK), snap=rj(SNK);
+  var token=store.get(TK), exp=+store.get(TE)||0, fileId=store.get(FID)||"";
+  var gisReady=false, client=null, timer=0, busy=false, again=false, state="off", note="";
+  var LABEL={ off:"Sin conectar", on:"Conectado", pending:"Cambios por subir", saving:"Guardando en Drive…", expired:"Sesión vencida", error:"Error al guardar" };
+  function valid(){ return !!token&&Date.now()<exp-60000; }
   function hhmm(t){ return new Date(t).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"}); }
   function refresh(){ drawAll(); drawHist(); drawNote(); }
-  function okUrl(u){ return /^https:\/\/script\.google(usercontent)?\.com\/.+\/exec\?(.*&)?k=[^&]{12,}/.test(u); }
   function saveMeta(){ store.set(TSK,JSON.stringify(ts)); store.set(SNK,JSON.stringify(snap)); }
-  function enc(k){ return "r"+btoa(unescape(encodeURIComponent(k))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
 
   /* Primera vez: los datos que ya había toman la hora de su último guardado, no la de hoy,
      para que un equipo con datos viejos no pise uno con datos más recientes. */
@@ -1048,107 +1052,189 @@ var Drive=(function(){
     if(ch) saveMeta();
     return ch;
   }
+  /* Aplica registros de fuera (Drive o el servicio anterior) cuando son más recientes que los de este equipo. */
+  function absorb(items){
+    var changed=false;
+    for(var k in items){
+      if(!own(items,k)||isMeta(k)) continue;
+      var r=items[k]; if(!r||typeof r!=="object") continue;
+      var t=+r.t||0;
+      if(t>(ts[k]||0)){
+        if(r.z){ if(own(db,k)){ delete db[k]; changed=true; } delete snap[k]; }
+        else if(own(r,"v")){ db[k]=r.v; snap[k]=JSON.stringify(r.v); changed=true; }
+        else continue;
+        ts[k]=t;
+      }
+    }
+    saveMeta();
+    if(changed){ write(true); refresh(); }
+    return changed;
+  }
 
   /* ----- Estado visible ----- */
   function setState(s,msg){ state=s; note=msg||""; render(); }
   function render(){
     $("dState").textContent=note||LABEL[state];
     $("dDot").dataset.s=state; $("chipDot").dataset.s=state;
+    var hd=$("hoyDot"); if(hd) hd.dataset.s=state;
     var c=$("dConnect");
-    c.textContent=url?"Quitar de este equipo":"Conectar";
-    c.classList.toggle("alt",!!url);
-    $("dUrlBox").hidden=!!url; $("dCopy").hidden=!url;
-    $("dNow").disabled=!url;
-    $("driveChip").setAttribute("aria-label","Sincronización: "+LABEL[state]);
+    c.textContent= state==="off" ? "Conectar con Google" : state==="expired" ? "Reconectar" : "Desconectar";
+    c.classList.toggle("alt",!(state==="off"||state==="expired"));
+    $("dNow").disabled=!valid();
+    $("driveChip").setAttribute("aria-label","Google Drive: "+LABEL[state]);
   }
 
-  /* ----- Servicio ----- */
-  async function call(body){
-    var o={ redirect:"follow", cache:"no-store" };
-    if(body){ o.method="POST"; o.headers={ "Content-Type":"text/plain;charset=utf-8" }; o.body=JSON.stringify(body); }
-    var r=await fetch(url,o);
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    var j=await r.json();
-    if(!j||typeof j!=="object") throw new Error("respuesta");
-    if(j.error) throw new Error(j.error);
-    return j.items||{};
+  /* ----- Sesión ----- */
+  function loadGis(){
+    var s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true;
+    s.onload=function(){ gisReady=true; loginReady(); };
+    s.onerror=function(){ if(state==="off") note="Sin conexión con Google"; render(); loginNote("No se pudo contactar a Google. Revisa tu conexión o sigue sin conectar.",true); };
+    document.head.appendChild(s);
   }
+  function connect(){
+    if(!gisReady||!window.google||!google.accounts){ toast("Cargando el inicio de sesión de Google; intenta de nuevo en unos segundos."); return; }
+    if(!client) client=google.accounts.oauth2.initTokenClient({
+      client_id:CLIENT_ID, scope:SCOPE, callback:onToken,
+      error_callback:function(e){ var m=e&&e.type==="popup_closed"?"Cerraste la ventana de Google antes de terminar.":"No se pudo abrir el inicio de sesión de Google."; setState(store.get(WANT)?"expired":"off",m); loginNote(m+" Intenta de nuevo.",true); }
+    });
+    client.requestAccessToken({ prompt:store.get(WANT)?"":"consent" });
+  }
+  function onToken(r){
+    if(!r||r.error){ setState(store.get(WANT)?"expired":"off","No se pudo conectar"); loginNote("Google no autorizó la conexión. Intenta de nuevo.",true); return; }
+    token=r.access_token; exp=Date.now()+(r.expires_in||3600)*1000;
+    store.set(TK,token); store.set(TE,String(exp)); store.set(WANT,"1");
+    setState("on"); hideLogin(); toast("Drive conectado");
+    sync();
+  }
+  function disconnect(){
+    try{ if(token&&window.google&&google.accounts) google.accounts.oauth2.revoke(token,function(){}); }catch(e){}
+    token=null; exp=0; [TK,TE,WANT].forEach(store.del);
+    setState("off"); toast("Drive desconectado. Tus datos siguen en este equipo y en tu Drive.");
+  }
+  function expire(){ token=null; store.del(TK); setState("expired","Sesión vencida: toca Reconectar"); }
+
+  /* ----- API de Drive ----- */
+  async function api(url,opts){
+    opts=opts||{}; opts.headers=Object.assign({ Authorization:"Bearer "+token },opts.headers||{});
+    var r=await fetch(url,opts);
+    if(r.status===401){ expire(); throw new Error("expired"); }
+    if(!r.ok){ var e=new Error("Drive respondió "+r.status); e.status=r.status; throw e; }
+    return r;
+  }
+  async function findFile(){
+    var q=encodeURIComponent("name = '"+FILE+"' and trashed = false");
+    var r=await api(API+"?spaces=appDataFolder&orderBy=modifiedTime%20desc&fields=files(id)&q="+q);
+    var f=((await r.json()).files||[])[0];
+    fileId=f?f.id:""; if(fileId) store.set(FID,fileId); else store.del(FID);
+    return fileId;
+  }
+  async function download(){
+    var id=fileId||await findFile(); if(!id) return {};
+    try{
+      var r=await api(API+"/"+id+"?alt=media&_="+Date.now());
+      var j=await r.json();
+      return (j&&j.items&&typeof j.items==="object")?j.items:{};
+    }catch(e){
+      if(e.status===404){ fileId=""; store.del(FID); return download(); }
+      throw e;
+    }
+  }
+  async function upload(items){
+    var payload={ app:"plan-fuerza", v:1, saved:Date.now(), items:items };
+    var b="fuerza"+Math.random().toString(36).slice(2);
+    function body(m){ return "--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(m)+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+JSON.stringify(payload)+"\r\n--"+b+"--"; }
+    var headers={ "Content-Type":"multipart/related; boundary="+b };
+    if(fileId){
+      try{ await api(UP+"/"+fileId+"?uploadType=multipart&fields=id",{ method:"PATCH", headers:headers, body:body({}) }); return; }
+      catch(e){ if(e.status!==404) throw e; fileId=""; store.del(FID); }
+    }
+    var r=await api(UP+"?uploadType=multipart&fields=id",{ method:"POST", headers:headers, body:body({ name:FILE, mimeType:"application/json", parents:["appDataFolder"] }) });
+    fileId=(await r.json()).id; store.set(FID,fileId);
+  }
+
+  /* ----- Sincronización: baja lo de Drive, combina registro por registro y sube si aquí hay algo más nuevo ----- */
   async function sync(){
-    if(!url){ setState("off"); return; }
+    if(!valid()){ if(store.get(WANT)&&state!=="expired") expire(); return; }
     if(busy){ again=true; return; }
     busy=true; setState("saving");
     try{
       track();
-      var remote=await call(null), byKey={}, changed=false, k;
-      for(var rk in remote){
-        var r=remote[rk]; if(!r||typeof r.k!=="string"||isMeta(r.k)) continue;
-        var t=+r.t||0; byKey[r.k]=t;
-        if(t>(ts[r.k]||0)){
-          if(r.z){ if(own(db,r.k)){ delete db[r.k]; changed=true; } delete snap[r.k]; }
-          else{ db[r.k]=r.v; snap[r.k]=JSON.stringify(r.v); changed=true; }
-          ts[r.k]=t;
-        }
+      if(!fileId) await findFile();
+      var remote=await download();
+      absorb(remote);
+      var out={}, newer=false;
+      for(var k in ts){
+        if(!own(ts,k)) continue;
+        out[k]= own(snap,k) ? { t:ts[k], v:db[k] } : { t:ts[k], z:1 };
+        var r=remote[k]; if(!r||(+r.t||0)<ts[k]) newer=true;
       }
-      var out={}, n=0;
-      for(k in ts){
-        if(!own(ts,k)||(byKey[k]||0)>=ts[k]) continue;
-        out[enc(k)]= own(snap,k) ? { t:ts[k], k:k, v:db[k] } : { t:ts[k], k:k, z:1 };
-        n++;
-      }
-      saveMeta();
-      if(changed){ write(true); refresh(); }
-      if(n) await call({ items:out });
-      setState("on","Sincronizado a las "+hhmm(Date.now()));
-    }catch(e){ setState("error","No se pudo conectar con el servicio; se reintentará"); }
+      if(newer) await upload(out);
+      setState("on",(newer?"Guardado en Drive a las ":"Al día con Drive, ")+hhmm(Date.now()));
+    }catch(e){ if(e.message!=="expired") setState("error","No se pudo guardar en Drive; se reintentará con el próximo cambio"); }
     busy=false;
     if(again){ again=false; sync(); }
   }
   function schedule(){
     track();
-    if(!url) return;
-    clearTimeout(timer); setState("pending"); timer=setTimeout(sync,1500);
+    if(!valid()){ if(store.get(WANT)&&state!=="expired") expire(); return; }
+    clearTimeout(timer); setState("pending"); timer=setTimeout(sync,2000);
   }
-  function flushNow(){ if(!url||state!=="pending") return; clearTimeout(timer); sync(); }
-  async function setUrl(u,fromLogin){
-    u=(u||"").trim();
-    if(!okUrl(u)){ var m="Pega la dirección completa: termina en /exec?k= y tu clave."; if(fromLogin) loginNote(m,true); else toast(m); return; }
-    url=u; store.set(URLK,u);
-    if(fromLogin) loginNote("Conectando…");
-    await sync();
-    if(state==="on"){ hideLogin(); toast("Sincronización activada"); }
-    else{ url=""; store.del(URLK); setState("off"); var m2="Esa dirección no respondió. Revísala e intenta de nuevo."; if(fromLogin) loginNote(m2,true); else toast(m2); }
+  function flushNow(){ if(!valid()||state!=="pending") return; clearTimeout(timer); sync(); }
+
+  /* Paso único: trae lo que haya en el servicio de Apps Script que se usaba antes, para no perder nada al cambiar. */
+  async function pullOldService(){
+    var u=store.get(OLDURL); if(!u) return;
+    try{
+      var r=await fetch(u,{ redirect:"follow", cache:"no-store" });
+      if(!r.ok) return;
+      var j=await r.json(), items=(j&&j.items)||{}, map={};
+      for(var rk in items){ var x=items[rk]; if(x&&typeof x.k==="string") map[x.k]={ t:x.t, v:x.v, z:x.z }; }
+      track(); absorb(map);
+      store.del(OLDURL);
+      if(valid()) sync();
+    }catch(e){}
   }
 
   /* ----- Pantalla al abrir sin conexión ----- */
   function loginNote(t,err){ var n=$("loginNote"); n.textContent=t||""; if(err) n.dataset.err="1"; else delete n.dataset.err; }
+  function loginReady(){ var b=$("loginGo"); b.disabled=false; $("loginGoTxt").textContent=store.get(WANT)?"Reconectar con Google":"Continuar con Google"; }
   function showLogin(){
-    if(url) return;
-    $("login").hidden=false; setTimeout(function(){ $("loginUrl").focus(); },50);
+    if(valid()) return;
+    $("loginText").textContent= store.get(WANT)
+      ? "Tu sesión de Google venció. Reconecta para guardar tus cargas en Drive."
+      : "Inicia sesión con Google para guardar tus cargas en Drive y verlas igual en tu iPhone y tu computadora.";
+    if(gisReady) loginReady();
+    if(!navigator.onLine) loginNote("Sin internet: puedes seguir sin conectar y tus cambios se subirán después.",false);
+    $("login").hidden=false;
   }
   function hideLogin(){ if($("login").hidden) return; $("login").hidden=true; loginNote(""); }
+  function maybeLogin(){ if(Date.now()-(+store.get(ASK)||0)>10*60000) showLogin(); }
 
   function init(){
-    $("loginGo").onclick=function(){ setUrl($("loginUrl").value,true); };
+    $("loginGo").onclick=function(){ loginNote("Abriendo Google…"); connect(); };
     $("loginSkip").onclick=function(){ store.set(ASK,String(Date.now())); hideLogin(); toast("Sin conectar: tus cambios se guardan en este equipo."); };
     $("dConnect").onclick=function(){
-      if(!url){ setUrl($("dUrl").value,false); return; }
-      if(!confirm("¿Quitar la sincronización de este equipo? Tus datos siguen guardados aquí y en el servicio.")) return;
-      url=""; store.del(URLK); setState("off"); toast("Sincronización quitada en este equipo");
+      if(state==="off"||state==="expired"){ connect(); return; }
+      if(!confirm("¿Desconectar Google Drive en este equipo? Tus datos siguen guardados aquí y en tu Drive.")) return;
+      disconnect();
     };
     $("dNow").onclick=function(){ clearTimeout(timer); sync(); };
-    $("dCopy").onclick=async function(){ try{ await navigator.clipboard.writeText(url); toast("Dirección copiada"); }catch(e){ toast("No se pudo copiar"); } };
-    $("driveChip").onclick=function(){ if(!url) showLogin(); else $("t-progreso").click(); };
+    $("driveChip").onclick=function(){ if(!valid()) showLogin(); else $("t-progreso").click(); };
     document.addEventListener("visibilitychange",function(){
       if(document.hidden){ flushNow(); return; }
-      if(url) sync();
-      else if(Date.now()-(+store.get(ASK)||0)>10*60000) showLogin();
+      if(valid()) sync();
+      else{ if(store.get(WANT)&&state!=="expired") expire(); maybeLogin(); }
     });
     window.addEventListener("pagehide",flushNow);
-    render();
-    if(url) sync();
-    else if(Date.now()-(+store.get(ASK)||0)>10*60000) showLogin();
+    loadGis();
+    if(valid()){ setState("on"); sync(); }
+    else{
+      if(store.get(WANT)) setState("expired","Sesión vencida: toca Reconectar"); else setState("off");
+      maybeLogin();
+    }
+    pullOldService();
   }
-  return { init:init, schedule:schedule, connected:function(){ return !!url; } };
+  return { init:init, schedule:schedule, connected:function(){ return !!store.get(WANT); } };
 })();
 
 /* ===================== Sesión guiada (barra) ===================== */
